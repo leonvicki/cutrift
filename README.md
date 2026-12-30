@@ -1,15 +1,15 @@
 <p align="center"><img src="./web/mark.svg" width="62" alt="" /></p>
 <h1 align="center">CUTRIFT · 裂帧</h1>
 <p align="center">用时间线剪片，用 JSON 批量出片。每个镜头都可以回来改。</p>
-<p align="center"><a href="https://github.com/leonvicki/cutrift/releases/latest/download/CUTRIFT.html"><b>下载单文件剪辑台</b></a> · <a href="https://github.com/leonvicki/cutrift/releases/download/v5.0.0/Dayline.mp4">看 15 秒样片</a> · <a href="docs/API.md">开发者接口</a> · <a href="docs/EN.md">English</a></p>
+<p align="center"><a href="https://leonvicki.github.io/cutrift/"><b>打开在线剪辑台</b></a> · <a href="https://github.com/leonvicki/cutrift/releases/latest/download/CUTRIFT.html"><b>下载单文件剪辑台</b></a> · <a href="https://github.com/leonvicki/cutrift/releases/download/v5.0.0/Dayline.mp4">看 15 秒样片</a> · <a href="docs/API.md">开发者接口</a> · <a href="docs/EN.md">English</a></p>
 
-[![CUTRIFT 编辑界面。左侧是星球素材，中央是竖屏预览，右侧是片段参数，底部是多轨时间线。](docs/images/cutrift.png)](https://github.com/leonvicki/cutrift/releases/latest/download/CUTRIFT.html)
+[![CUTRIFT 编辑界面。左侧是星球素材，中央是竖屏预览，右侧是片段参数，底部是多轨时间线。](docs/images/cutrift.png)](https://leonvicki.github.io/cutrift/)
 
 CUTRIFT 是一个本地优先的多轨竖屏剪辑台。浏览器、命令行和 Node.js SDK 共用一套时间线和渲染器。手剪和导出不需要登录，不加水印。可选的自主导演用你自己登录的 Codex 选镜、编排文字和动效，再回读实际导出的 MP4 进行复核。
 
 ## 先改一刀
 
-1. [下载 CUTRIFT.html](https://github.com/leonvicki/cutrift/releases/latest/download/CUTRIFT.html)，用近期桌面版 Google Chrome 打开。示例、图标和渲染器都在文件内，断网可以使用。
+1. [在浏览器中打开](https://leonvicki.github.io/cutrift/)或[下载 CUTRIFT.html](https://github.com/leonvicki/cutrift/releases/latest/download/CUTRIFT.html)，用近期桌面版 Google Chrome 打开。示例、图标和渲染器都在文件内，断网可以使用。
 2. 选择紫色「越过昼线」片段，在右侧改片名。拖动片段两端改时长，按空格播放。按 `⌘ K` 或 `Ctrl K` 搜索工具和片段。
 3. 点「保存」下载可编辑的 `.cutrift.json`，点「导出 MP4」在本机合成。文字面板可以单独保存 SRT。关闭页面前请保存需要的项目。
 
@@ -17,7 +17,7 @@ CUTRIFT 是一个本地优先的多轨竖屏剪辑台。浏览器、命令行和
 
 | 想做什么 | 用哪个入口 |
 | --- | --- |
-| 拖动编排、裁切、调色、添加字幕、转场、画中画与二维动效 | 离线 HTML |
+| 拖动编排、裁切、调色、添加字幕、转场、画中画与二维动效 | 在线页面或离线 HTML |
 | 编排素材并输出 MP4、工程和 SRT | CLI 或 Node.js SDK |
 | 本机存素材索引、分析声音、生成 Blender 三维层 | 本机服务和对应选装工具 |
 | 用自然语言提修改建议、选镜或自动审片返工 | 本机服务和已通过 ChatGPT 登录的 Codex CLI |

@@ -2,7 +2,7 @@
 
 A local-first, vertical video editor with a Chinese UI, an offline HTML build and a Node.js rendering API. The shipped 15-second project is editable. No account is needed for manual editing and rendering.
 
-[Get the offline editor](https://github.com/leonvicki/cutrift/releases/latest/download/CUTRIFT.html) · [Watch the demo](https://github.com/leonvicki/cutrift/releases/download/v5.0.0/Dayline.mp4) · [Source](https://github.com/leonvicki/cutrift) · [MIT](../LICENSE)
+[Open in Chrome](https://leonvicki.github.io/cutrift/) · [Get the offline editor](https://github.com/leonvicki/cutrift/releases/latest/download/CUTRIFT.html) · [Watch the demo](https://github.com/leonvicki/cutrift/releases/download/v5.0.0/Dayline.mp4) · [Source](https://github.com/leonvicki/cutrift) · [MIT](../LICENSE)
 
 Open the downloaded HTML in a recent desktop Google Chrome. Press Space to play, S to split and Cmd/Ctrl+K to find a clip or command. Select a purple text clip and edit its contents in the right panel. Use 保存 to save an editable project and 导出 MP4 to render locally. Save before closing the page. The project can contain all imported files and review notes.
 
@@ -35,6 +35,6 @@ Launch without `--offline` to access the local Codex integration. It uses your o
 
 The `direct` command requires `--send-to-codex`. Full mode supplies ordered frame grids and continuous mono audio. It requires FFmpeg, FFprobe, Python with Pillow, and an account and CLI supporting image and audio inputs. Sampled mode (`--sampled`) sends selected frames and edit data. Only authorize material you are allowed to share. Video audio informs full-sequence review. Add a separate soundtrack with `--sound` to include sound in an autonomous output.
 
-The local renderer reads back the MP4 before review and allows up to two revisions. Exit code 2 means the film exists but needs further review. Missing usage receipts are unknown, not a zero bill. Never share a running session URL. Local indexes, reusable components and Blender scene files live under `~/.cutrift` unless configured with `CUTRIFT_HOME`.
+The local renderer reads back the MP4 before review and allows up to two revisions. Exit code 2 means the film exists but needs further review. Treat missing usage receipts as unknown. Never share a running session URL. Local indexes, reusable components and Blender scene files live under `~/.cutrift` unless configured with `CUTRIFT_HOME`.
 
 For development, clone the repository and run `npm ci --ignore-scripts`, `npm test`, `npm run build` and `npm start`. The HTML includes the [Acorn notice](../THIRD_PARTY.md).

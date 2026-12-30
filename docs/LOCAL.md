@@ -2,6 +2,8 @@
 
 在仓库根目录执行 `npm ci --ignore-scripts` 和 `npm start` 启动本机服务。若只需手剪，下载单文件 HTML 即可，使用支持 H.264 与 AAC WebCodecs 的桌面版 Chrome 打开。单文件再次打开会从示例开始，需要手动打开保存的工程。
 
+[在线页面](https://leonvicki.github.io/cutrift/)通过 GitHub Pages 提供同一份静态文件。加载页面时浏览器需要请求 GitHub，编辑时无需上传本机素材。若要在打开前就断网，请提前下载 HTML 并核对发布页中的 SHA256SUMS。
+
 ## 能力按需安装
 
 | 需要的能力 | 本机条件 |
