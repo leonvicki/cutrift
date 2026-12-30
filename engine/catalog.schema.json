@@ -1,0 +1,39 @@
+{
+  "type": "object",
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "a": {
+                  "type": "integer"
+                },
+                "line": {
+                  "type": "string"
+                }
+              },
+              "required": ["a", "line"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["id", "note", "scenes"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["records"],
+  "additionalProperties": false
+}

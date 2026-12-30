@@ -1,0 +1,235 @@
+{
+  "type": "object",
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["revise", "approve", "hold"]
+    },
+    "finding": {
+      "type": "string"
+    },
+    "keep": {
+      "type": "string"
+    },
+    "changes": {
+      "type": "string"
+    },
+    "watch": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "enum": [
+              "startMs",
+              "lengthMs",
+              "anchorMs",
+              "id",
+              "x",
+              "y",
+              "layout",
+              "motion",
+              "zoom",
+              "join",
+              "joinFrames",
+              "look",
+              "strength",
+              "at",
+              "end",
+              "text",
+              "color",
+              "size",
+              "style",
+              "entry",
+              "w",
+              "h",
+              "focusX",
+              "focusY",
+              "outline",
+              "mask",
+              "accent",
+              "paper",
+              "ink",
+              "code",
+              "p1",
+              "p2",
+              "p3",
+              "remove"
+            ]
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": ["target", "key", "value"],
+        "additionalProperties": false
+      }
+    },
+    "captions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "at": {
+            "type": "integer"
+          },
+          "end": {
+            "type": "integer"
+          },
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "color": {
+            "type": "string"
+          },
+          "style": {
+            "type": "string",
+            "enum": ["plain", "film", "studio", "tag", "plate", "ticket", "serif", "bubble", "reply", "big"]
+          },
+          "entry": {
+            "type": "string",
+            "enum": ["none", "pop", "rise", "track", "ink"]
+          }
+        },
+        "required": ["text", "at", "end", "x", "y", "size", "color", "style", "entry"],
+        "additionalProperties": false
+      }
+    },
+    "insets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "startMs": {
+            "type": "integer"
+          },
+          "at": {
+            "type": "integer"
+          },
+          "end": {
+            "type": "integer"
+          },
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          },
+          "w": {
+            "type": "integer"
+          },
+          "h": {
+            "type": "integer"
+          },
+          "focusX": {
+            "type": "integer"
+          },
+          "focusY": {
+            "type": "integer"
+          },
+          "outline": {
+            "type": "integer"
+          },
+          "mask": {
+            "type": "string",
+            "enum": ["rect", "round", "circle"]
+          },
+          "motion": {
+            "type": "string",
+            "enum": ["hold", "push", "pull"]
+          }
+        },
+        "required": [
+          "id",
+          "startMs",
+          "at",
+          "end",
+          "x",
+          "y",
+          "w",
+          "h",
+          "focusX",
+          "focusY",
+          "outline",
+          "mask",
+          "motion"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "at": {
+            "type": "integer"
+          },
+          "end": {
+            "type": "integer"
+          },
+          "color": {
+            "type": "string"
+          },
+          "accent": {
+            "type": "string"
+          },
+          "knobs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "min", "max", "value"],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": ["name", "at", "end", "color", "accent", "knobs", "code"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["verdict", "finding", "keep", "changes", "watch", "edits", "captions", "insets", "effects"],
+  "additionalProperties": false
+}

@@ -1,0 +1,519 @@
+#head #autoOpen {
+  margin-left: 5px;
+  background: var(--raised);
+  color: #f6f6f8;
+  border: 1px solid var(--warm);
+  min-height: 34px;
+  font-size: 12.5px;
+  padding: 8px 12px;
+}
+#head #visionOpen {
+  background: transparent;
+  color: var(--soft);
+  border: 1px solid var(--line);
+}
+#head #visionOpen:hover {
+  background: var(--inset);
+}
+#head #autoOpen:hover,
+#visualPort #directChat:hover {
+  background: #3b3640;
+}
+#visualPort #directChat {
+  background: var(--raised);
+  color: #f6f6f8;
+  gap: 4px;
+  padding: 6px 10px;
+}
+#visualPort #visionChat {
+  justify-content: center;
+  gap: 4px;
+  background: transparent;
+}
+#visualPort #visionChat svg:last-child {
+  display: none;
+}
+#visualPort button {
+  padding: 6px 9px;
+  white-space: nowrap;
+}
+.dMode {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 11px 12px;
+  margin: 0 0 15px;
+  border-radius: 9px;
+  cursor: pointer;
+  color: var(--fg);
+}
+.dMode:has(:checked) {
+  background: var(--raised);
+  border-color: var(--warm);
+}
+#vDirector {
+  height: 17px;
+  width: 17px;
+  accent-color: var(--warm);
+  margin: 0;
+}
+.dMode b {
+  font-size: 14px;
+  display: block;
+  letter-spacing: 0.015em;
+}
+.dMode small {
+  font-size: 11px;
+  display: block;
+  margin-top: 4px;
+  color: var(--sub);
+}
+#vCheckpoint {
+  background: var(--inset);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 12px;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+#vCheckpoint button {
+  font-size: 12px;
+  margin-top: 8px;
+}
+.dTime {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 9px 0;
+}
+.dTime button {
+  font: 11px var(--mono);
+  color: var(--fg);
+  background: var(--inset);
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+#vWork {
+  padding: 6px 4px;
+}
+#vStageList {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin: 10px 0 25px;
+}
+#vStageList span {
+  font-size: 12px;
+  color: var(--sub);
+  font-weight: 580;
+  border-bottom: 3px solid var(--line);
+  padding-bottom: 12px;
+}
+#vStageList .here {
+  color: var(--soft);
+  border-color: var(--warm);
+}
+#vStageList .past {
+  color: var(--soft);
+  border-color: var(--warm);
+}
+.dLive {
+  display: grid;
+  grid-template-columns: minmax(144px, 216px) 1fr;
+  gap: 25px;
+  align-items: center;
+  min-height: 370px;
+  margin: 25px 0;
+}
+.dLive canvas,
+#vPlaceholder {
+  border-radius: 8px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9/16;
+  background: var(--panel);
+}
+#vPlaceholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #f6f6f8;
+}
+#vPlaceholder .ico {
+  width: 45px;
+  height: 45px;
+}
+#vPlaceholder small,
+.dEyebrow {
+  font: 600 11px var(--mono);
+  letter-spacing: 0.08em;
+}
+.dEyebrow {
+  color: var(--sub);
+}
+#vWork #vPhase {
+  font-size: 21px;
+  line-height: 1.5;
+  margin: 12px 0;
+}
+#vExtra {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--sub);
+}
+#vCompleted {
+  margin-top: 24px;
+}
+#vCompleted > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  gap: 6px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+#vCompleted span {
+  color: var(--sub);
+  font: 11px var(--mono);
+}
+.dHeading,
+.dChoice,
+.dActions,
+.callRow,
+.dPane {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+}
+#vRenders {
+  margin: 0 0 18px;
+  padding: 0 0 17px;
+  border-bottom: 1px solid var(--line);
+}
+.dChoice {
+  border-radius: 7px;
+  background: var(--inset);
+  padding: 3px;
+  display: inline-flex;
+  justify-content: start;
+  flex-wrap: wrap;
+}
+.dChoice button,
+.dActions button {
+  font-size: 12.5px;
+  min-height: 33px;
+}
+.dChoice button[aria-pressed='true'] {
+  background: var(--raised);
+  color: #f6f6f8;
+}
+.dActions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin: 10px 0 8px;
+}
+.dState {
+  color: var(--warm);
+  font-size: 12px;
+  font-weight: 690;
+}
+.dState[data-pass='true'] {
+  color: var(--soft);
+}
+.dPane {
+  align-items: flex-start;
+  gap: 18px;
+  margin-top: 14px;
+  justify-content: flex-start;
+}
+#proofVideo {
+  width: min(39%, 192px);
+  aspect-ratio: 9/16;
+  background: var(--base);
+  border-radius: 9px;
+  flex: none;
+}
+#vVerdict {
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#vVerdict p {
+  margin: 7px 0;
+  color: var(--soft);
+}
+#vVerdict > p.dMeasure {
+  font-size: 12px;
+  color: var(--soft);
+}
+#vVerdict details {
+  margin-top: 3px;
+}
+#vResult .callRow {
+  font-size: 11px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+#vResult .callRow span:last-child {
+  font-family: var(--mono);
+}
+#vResult .callRow:last-of-type {
+  margin-bottom: 8px;
+}
+#vision [hidden] {
+  display: none !important;
+}
+@media (max-width: 1270px) {
+  #saved {
+    display: none;
+  }
+}
+@media (max-width: 1050px) {
+  #head #visionOpen {
+    display: none;
+  }
+  #visualPort #visionChat svg {
+    display: none;
+  }
+}
+@media (max-width: 825px) {
+  #head #autoOpen {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .dLive {
+    display: block;
+    margin: 0 0 18px;
+  }
+  .dLive canvas,
+  #vPlaceholder {
+    max-width: 138px;
+    margin: 0 auto 16px;
+    display: block;
+  }
+  #vPlaceholder {
+    display: flex;
+  }
+  #vStageList span {
+    font-size: 11px;
+  }
+  #vWork #vPhase {
+    font-size: 18px;
+  }
+  #vWork {
+    padding: 0;
+  }
+  .dPane {
+    gap: 11px;
+    display: block;
+  }
+  #proofVideo {
+    width: 50%;
+    display: block;
+    margin: 0 auto 14px;
+  }
+  .dActions button {
+    padding: 6px 7px;
+    font-size: 12px;
+  }
+  .dChoice button {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .dMode small {
+    line-height: 1.6;
+  }
+  #vPercent {
+    width: 60px;
+  }
+  .vfoot {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #vStatus {
+    flex-basis: 100%;
+    font-size: 12px;
+  }
+  #vAction {
+    margin-left: auto;
+  }
+  #visualPort button {
+    padding: 5px 6px;
+  }
+  #visualPort #directChat {
+    padding: 5px 8px;
+  }
+}
+
+#vFullRow {
+  margin-top: -7px;
+  margin-bottom: 11px;
+  padding: 9px 12px;
+}
+#vFullRow:has(:checked) {
+  background: var(--panel);
+  color: #f6f6f8;
+  border-color: var(--warm);
+}
+#vFullRow:has(:checked) small {
+  color: #c0c1ca;
+}
+#vFull {
+  accent-color: var(--warm);
+}
+.watchSelect,
+.watchSound {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.watchSelect select {
+  min-width: 132px;
+  max-width: 100%;
+  flex: 1;
+  font: inherit;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--fg);
+}
+.watchSelect button {
+  min-width: 36px;
+}
+#wPage {
+  min-width: 50px;
+  font:
+    12px ui-monospace,
+    monospace;
+  text-align: center;
+}
+.watchSound {
+  margin-top: 6px;
+}
+.watchSound audio {
+  flex: 1;
+  min-width: 180px;
+  height: 36px;
+}
+.watchSound span {
+  font-size: 12px;
+  color: var(--sub);
+}
+#wFrameView {
+  width: 100%;
+  text-align: center;
+  background: var(--base);
+  margin: 7px 0 0;
+  border-radius: 8px;
+  padding: 10px;
+  color: #f6f6f8;
+}
+#wFilm {
+  display: block;
+  margin: auto;
+  max-height: min(45vh, 398px);
+  max-width: 100%;
+  width: auto;
+  height: 40vh;
+  object-fit: contain;
+}
+#wFrameView > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+#wSeek {
+  flex: 1;
+  min-width: 74px;
+  accent-color: var(--warm);
+}
+.wStats {
+  color: var(--fg);
+  background: var(--raised);
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 13px;
+}
+#wSourceProof {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--soft);
+}
+#wSourceProof article {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+#wSourceProof p {
+  margin: 6px 0;
+  line-height: 1.65;
+}
+.wCue {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 9px 0;
+}
+.wCue small {
+  font-size: 12px;
+  color: var(--sub);
+}
+.wCue button {
+  white-space: nowrap;
+  padding: 4px;
+}
+#wListen {
+  background: var(--panel);
+  color: var(--fg);
+  padding: 18px;
+  width: min(475px, 94vw);
+  max-height: 92vh;
+  border: 0;
+  border-radius: 14px;
+}
+#wListen::backdrop {
+  background: #021910aa;
+}
+#wOriginal {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  background: var(--base);
+  border-radius: 8px;
+}
+#wListen .vListHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 12px;
+}
+#wOriginalTitle {
+  font-size: 16px;
+  margin: 0;
+}
+#wStatement {
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 10px 0 0;
+}
+#vVerdict details[open] summary,
+#wSourceProof[open] summary {
+  margin-bottom: 10px;
+}

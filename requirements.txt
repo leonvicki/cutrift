@@ -1,0 +1,5 @@
+# Optional local full-sequence decoding
+Pillow>=10.4
+# Optional sound index
+numpy>=1.26
+scipy>=1.11

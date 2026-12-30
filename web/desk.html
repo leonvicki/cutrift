@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="@@CSP@@" />
+    <title>CUTRIFT · 裂帧</title>
+    <link rel="icon" href="@@ICON@@" />
+    <style>
+      /*CSS*/
+    </style>
+  </head>
+  <body>
+    <div id="studio" data-busy="yes" data-loaded="" data-edit="0">
+      <header id="head">
+        <button id="cases" class="brand" aria-label="CUTRIFT 示例与模板" title="CUTRIFT · 示例与模板">
+          <span id="logomark">@@LOGO@@</span>
+          <strong>CUTRIFT</strong>
+        </button>
+        <div class="vsep"></div>
+        <button id="project" title="切换工程、复制或新建" aria-haspopup="dialog">
+          <b id="projectTag" hidden>A</b>
+          <span id="projectName">越过昼线</span>
+          <i data-icon="down"></i>
+        </button>
+        <span id="saved">示例工程</span>
+        <button id="createProject" title="新建空白项目" aria-label="新建项目">
+          <i data-icon="plus"></i>
+        </button>
+        <div class="flexsp"></div>
+        <button id="actions" title="搜索命令和片段　⌘K" aria-label="搜索命令和片段">
+          <i data-icon="search"></i>
+          <span>操作</span>
+          <kbd>⌘ K</kbd>
+        </button>
+        <div class="flexsp"></div>
+        <button id="autoOpen" title="自主选镜、设计和审片">
+          <i data-icon="spark"></i>
+          <span>自主导演</span>
+        </button>
+        <div class="vsep"></div>
+        <div class="tools">
+          <button id="undo" aria-label="撤销" title="撤销 ⌘Z"><i data-icon="undo"></i></button>
+          <button id="redo" aria-label="重做" title="重做 ⇧⌘Z"><i data-icon="redo"></i></button>
+          <div class="vsep"></div>
+          <button id="open" title="打开工程 JSON" aria-label="打开工程">
+            <i data-icon="folder"></i>
+            <span>打开</span>
+          </button>
+          <button id="save" title="保存可编辑的工程 JSON" aria-label="保存工程">
+            <i data-icon="save"></i>
+            <span>保存</span>
+          </button>
+          <button id="export" class="mainbtn" title="在本机导出 MP4" aria-label="导出 MP4">
+            <i data-icon="downfile"></i>
+            导出
+            <span>MP4</span>
+          </button>
+        </div>
+      </header>
+      <nav id="mobile" aria-label="编辑区">
+        <button data-panel="media">素材</button>
+        <button data-panel="store">项目</button>
+        <button data-panel="text">加字</button>
+        <button data-panel="prop">属性</button>
+        <button data-panel="chat">Codex</button>
+      </nav>
+      <main id="panes" data-mobile="chat">
+        <aside id="left" class="side">
+          <nav class="tabs" aria-label="添加与修改">
+            <button id="mediaTab" data-panel="media" aria-pressed="true">
+              <i data-icon="grid"></i>
+              素材
+            </button>
+            <button data-panel="text" id="textTab">
+              <i data-icon="text"></i>
+              文字
+            </button>
+            <button data-panel="store" id="storeTab">
+              <i data-icon="sliders"></i>
+              项目
+            </button>
+          </nav>
+          <div id="mediaPanel" class="panel pad">
+            <div class="subhead" id="libHead">
+              <button id="import" class="line">
+                <i data-icon="plus"></i>
+                导入素材
+              </button>
+              <div class="flexsp"></div>
+              <button id="searchFiles" aria-pressed="false" title="筛选素材" aria-label="筛选素材">
+                <i data-icon="search"></i>
+              </button>
+              <button id="fileMode" aria-pressed="false" title="切换素材列表" aria-label="切换素材列表">
+                <i data-icon="list"></i>
+              </button>
+              <button id="shelfOpen" title="素材索引、对白和节拍" aria-label="打开素材索引">
+                <i data-icon="folder"></i>
+              </button>
+            </div>
+            <div id="filterBar" hidden>
+              <input id="filter" type="search" placeholder="按名称或类型查找" aria-label="素材筛选词" />
+              <button id="clearFilter" aria-label="清除筛选"><i data-icon="close"></i></button>
+            </div>
+            <div id="slotTitle" class="subhead" hidden>
+              <h2>模板镜头</h2>
+              <button class="line" id="bulk">
+                <i data-icon="swap"></i>
+                整组替换
+              </button>
+            </div>
+            <div id="slots" class="gridcards" hidden></div>
+            <div id="library" class="tiles"></div>
+            <p id="nothingFound" hidden>未找到匹配素材</p>
+            <div id="emptyBin" hidden>
+              <i data-icon="film"></i>
+              <b>把第一个镜头拖到这里</b>
+              <p>也可以点击上方「导入素材」</p>
+            </div>
+            <div class="binFooter">
+              <span id="fileCount"></span>
+              <button id="visionOpen" title="在本机抽帧，再决定是否发给 Codex">
+                <i data-icon="target"></i>
+                看图选镜
+              </button>
+            </div>
+            <p class="quiet" id="mediaTip" hidden>点击素材定位，拖入轨道排片。</p>
+          </div>
+          <div id="storePanel" class="panel pad" hidden>
+            <div class="subhead">
+              <h2>项目信息</h2>
+              <button class="line" id="resetStore">重置文字</button>
+            </div>
+            <div id="fields" class="gridform"></div>
+            <h3>镜头文字</h3>
+            <div id="words" class="gridform"></div>
+            <h3>品牌配色</h3>
+            <div id="palette"></div>
+            <div id="tones"></div>
+            <p class="quiet" id="storeNotice"></p>
+          </div>
+          <div id="textPanel" class="panel pad" hidden>
+            <div class="textHeading">
+              <h2>添加独立字幕</h2>
+              <button id="saveSrt" class="line" title="导出所有可见独立字幕">
+                <i data-icon="downfile"></i>
+                保存 SRT
+              </button>
+            </div>
+            <label class="control">
+              文字
+              <textarea id="newText" maxlength="100" rows="3" placeholder="输入一句字幕">
+下一站，回家。</textarea>
+            </label>
+            <div class="gridform">
+              <label class="control">
+                持续秒数
+                <input type="number" min=".1" max="180" step=".1" value="2.5" id="newLen" />
+              </label>
+              <label class="control">
+                位置
+                <select id="newY">
+                  <option value="80">下方</option>
+                  <option value="50">居中</option>
+                  <option value="13">上方</option>
+                </select>
+              </label>
+            </div>
+            <h3>字幕样式</h3>
+            <div id="templates"></div>
+            <button class="solid block" id="addText">
+              <i data-icon="plus"></i>
+              加到播放头
+            </button>
+            <p class="quiet">加入后可在画面中拖动位置。选中轨道中的片段调字号、行数、颜色和出场方式。</p>
+          </div>
+        </aside>
+        <section id="viewer" aria-label="画面预览">
+          <div id="viewerTop">
+            <div class="monitorName">
+              <span class="monitorLed"></span>
+              <span id="shot">预览</span>
+            </div>
+            <div id="studioTools">
+              <button id="markFrame" aria-label="圈选精修" title="圈出画面，交给 Codex 单独改">
+                <i data-icon="target"></i>
+                圈选精修
+              </button>
+              <button id="openFX" aria-label="动效库" title="创作新效果或复用组件">
+                <i data-icon="spark"></i>
+                动效库
+              </button>
+            </div>
+          </div>
+          <div id="formatReadout">
+            9:16
+            <span>1080 × 1920</span>
+          </div>
+          <div id="screen">
+            <div id="stage" tabindex="0" aria-label="预览与画中画定位">
+              <canvas id="canvas" width="540" height="960"></canvas>
+              <div id="focusbox" hidden></div>
+              <div id="guides" hidden></div>
+            </div>
+          </div>
+          <input type="range" id="scrub" min="0" max="449" value="0" aria-label="拖动播放头" />
+          <div id="transport">
+            <div class="timecode">
+              <button id="clock" title="输入秒数定位">00:13:05</button>
+              <em>/</em>
+              <span id="length">00:20:00</span>
+            </div>
+            <div class="transportgroup">
+              <button id="home" title="回到开头" aria-label="回到开头"><i data-icon="home"></i></button>
+              <button id="prev" title="上一帧" aria-label="上一帧"><i data-icon="prev"></i></button>
+              <button id="play" aria-label="播放"><i data-icon="play"></i></button>
+              <button id="next" title="下一帧" aria-label="下一帧"><i data-icon="next"></i></button>
+              <button id="end" title="跳到末尾" aria-label="跳到末尾"><i data-icon="end"></i></button>
+            </div>
+            <div class="transportgroup small">
+              <button id="speed" title="预览速度，导出始终为原速" hidden>1×</button>
+              <button id="sound" aria-label="试听音量开关" title="仅影响试听" aria-pressed="true">
+                <i data-icon="sound"></i>
+              </button>
+              <button id="safe" aria-label="安全线" title="显示安全参考线"><i data-icon="safe"></i></button>
+              <button id="enlarge" title="大画面预览" aria-label="大画面预览">
+                <i data-icon="full"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+        <aside id="right" class="side">
+          <nav class="tabs" aria-label="属性与智能剪辑">
+            <button id="attrTab" data-panel="prop">
+              <i data-icon="sliders"></i>
+              片段属性
+            </button>
+            <button id="aiTab" data-panel="chat" aria-pressed="true">
+              <i data-icon="spark"></i>
+              Codex 剪辑
+            </button>
+          </nav>
+          <div id="propPanel" class="panel pad" hidden></div>
+          <div id="chatPanel" class="panel">
+            <div class="aiStatus">
+              <span id="led"></span>
+              <span id="login">正在检查连接</span>
+              <button id="usage" title="本页对话用量">用量</button>
+              <button id="cleanChat" aria-label="清空对话" title="清空当前版本的对话">
+                <i data-icon="trash"></i>
+              </button>
+            </div>
+            <div id="visualPort">
+              <button id="visionChat">
+                <i data-icon="target"></i>
+                看图选镜
+                <i data-icon="arrow"></i>
+              </button>
+              <button id="directChat" title="打开自主导演">
+                <i data-icon="spark"></i>
+                自主导演
+              </button>
+              <button id="visionLog" hidden>选镜记录</button>
+            </div>
+            <div id="chats"></div>
+            <div class="compose">
+              <div id="requestScope">
+                <i data-icon="target"></i>
+                <span id="scope"></span>
+              </div>
+              <div id="askbox">
+                <textarea
+                  rows="2"
+                  id="ask"
+                  maxlength="1400"
+                  placeholder="描述要改的镜头、文字或声音…"
+                  aria-label="给 Codex 的剪辑指令"
+                ></textarea>
+                <div class="sendrow">
+                  <button id="disclosure">发送内容</button>
+                  <span class="hintkey">⌘ ↵</span>
+                  <button id="send" class="solid" aria-label="发送给 Codex"><i data-icon="up"></i></button>
+                </div>
+              </div>
+              <p id="note" role="status">只发指令、时间线和文案，不上传原素材。</p>
+            </div>
+          </div>
+        </aside>
+      </main>
+      <div
+        id="sizer"
+        role="separator"
+        aria-label="调整时间线高度"
+        tabindex="0"
+        aria-valuemin="180"
+        aria-valuemax="640"
+      ></div>
+      <section id="timeline" aria-label="多轨时间线">
+        <nav id="editTools">
+          <button id="newTrack" class="ghost">
+            <i data-icon="plus"></i>
+            加轨
+            <i data-icon="down"></i>
+          </button>
+          <button id="split" title="在播放头处分割　S">
+            <i data-icon="scissors"></i>
+            <span>分割</span>
+          </button>
+          <button id="duplicate" title="复制片段　⌘D">
+            <i data-icon="copy"></i>
+            <span>复制</span>
+          </button>
+          <button id="remove" title="删除所选片段　⌫">
+            <i data-icon="trash"></i>
+            <span>删除</span>
+          </button>
+          <button id="link" title="解除或恢复镜头联动">
+            <i data-icon="link"></i>
+            <span>解除联动</span>
+          </button>
+          <div class="vsep"></div>
+          <button id="snap" title="拖动时吸附到播放头和其他片段边缘" aria-pressed="true">
+            <i data-icon="magnet"></i>
+            <span>吸附</span>
+          </button>
+          <button id="ripple" title="修改时长、删除时，后续同轨片段跟着移动" aria-pressed="true">
+            <i data-icon="ripple"></i>
+            <span>自动衔接</span>
+          </button>
+          <div class="flexsp"></div>
+          <span class="frameRead" id="frameRead">F 395</span>
+          <button title="缩小" aria-label="缩小时间线" id="zoomOut"><i data-icon="minus"></i></button>
+          <input type="range" id="zoom" min="1" max="10" step=".1" value="1" aria-label="时间线缩放" />
+          <button title="放大" aria-label="放大时间线" id="zoomIn"><i data-icon="plus"></i></button>
+          <button id="fit" aria-label="适应时间线" title="适应窗口"><i data-icon="fit"></i></button>
+        </nav>
+        <div id="timelineBody" tabindex="0">
+          <div id="board">
+            <div id="rulerHead">30 fps</div>
+            <div id="ruler" role="slider" aria-label="播放位置" tabindex="0" aria-valuemin="0"></div>
+            <div id="lanes"></div>
+            <div id="cursor">
+              <b></b>
+              <span id="dragTime"></span>
+            </div>
+            <div id="marker" hidden></div>
+            <div id="guideLine" hidden></div>
+          </div>
+        </div>
+      </section>
+      <footer id="status">
+        <span id="localTag">
+          <i data-icon="drive"></i>
+          本机编辑
+        </span>
+        <span class="vsep"></span>
+        <span id="hint" role="status">读取示例中…</span>
+        <button id="issue" hidden></button>
+        <div class="flexsp"></div>
+        <span id="spec">1080 × 1920　/　30 FPS</span>
+        <a id="last" hidden>再次保存</a>
+        <button id="usageFoot">
+          <i data-icon="info"></i>
+          使用说明
+        </button>
+      </footer>
+    </div>
+    <div id="startup" role="status" hidden><span>准备本机素材…</span></div>
+    <div id="toast" role="status" hidden></div>
+    <input
+      type="file"
+      id="file"
+      accept="image/jpeg,image/png,image/avif,image/webp,video/mp4,video/webm,video/quicktime,audio/*"
+      hidden
+    />
+    <input type="file" id="projectFile" accept=".json,.cutrift" hidden />
+    <dialog id="popup">
+      <div class="dlgHead">
+        <h2 id="popupTitle"></h2>
+        <button id="dismiss" aria-label="关闭"><i data-icon="close"></i></button>
+      </div>
+      <div id="popupBody"></div>
+      <div class="dlgFoot">
+        <button id="cancel" class="line">取消</button>
+        <button id="ok" class="solid">确定</button>
+      </div>
+    </dialog>
+    <dialog id="progress">
+      <div class="dlgHead">
+        <h2>正在本机导出</h2>
+        <span id="exportPct">0%</span>
+      </div>
+      <div id="batch">
+        <canvas width="144" height="256" id="smallFrame"></canvas>
+        <div>
+          <h3 id="renderName"></h3>
+          <p>1080 × 1920 · 30 fps</p>
+          <p id="job"></p>
+          <progress id="percent" value="0" max="100"></progress>
+          <button id="abort" class="line">取消导出</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="vision" data-running="no" aria-labelledby="sightTitle">
+      <header class="vhead">
+        <div class="vmark"><i data-icon="target"></i></div>
+        <div class="vheading">
+          <h2 id="sightTitle">看图选镜</h2>
+          <small id="vIntro">从素材到可编辑的多轨初剪</small>
+        </div>
+        <nav id="vSteps" aria-label="选镜进度">
+          <span>1　选素材</span>
+          <span>2　看看样图</span>
+          <span>3　看剪法</span>
+        </nav>
+        <button id="vClose" aria-label="关闭选镜"><i data-icon="close"></i></button>
+      </header>
+      <section id="vMain">
+        <div id="vLeft">
+          <div id="vSourceView">
+            <div class="vTools">
+              <button class="line" id="vImport">
+                <i data-icon="plus"></i>
+                选本机原片
+              </button>
+              <button class="line" id="vHere">当前素材库</button>
+              <button class="line" id="vDemo">示例镜头</button>
+            </div>
+            <input
+              id="vFiles"
+              type="file"
+              multiple
+              accept="video/mp4,video/webm,video/quicktime,image/jpeg,image/webp,image/png,image/avif"
+              hidden
+            />
+            <div class="vListHead">
+              <h3 id="vSourceName">越过昼线 · 试剪原片</h3>
+              <button id="vSelect">全不选</button>
+            </div>
+            <div id="vGrid"></div>
+            <p class="quiet" id="vLim">
+              支持可播放的 MP4、MOV 和照片。每份最多 96 MB，每段 5 分钟。一次可选 24 份，视频合计 15 分钟。
+            </p>
+          </div>
+          <div id="vBoardView" hidden>
+            <div class="vListHead">
+              <h3 id="vAmount">本机看样图</h3>
+              <button class="line" id="vChange">重选素材</button>
+            </div>
+            <div class="vTools" id="vTabs"></div>
+            <button id="vZoom" title="放大检查当前看样图">
+              <img id="vBoard" alt="带样帧编号与时间码的看样图" />
+            </button>
+            <p class="quiet" id="vProof"></p>
+          </div>
+          <div id="vWork" hidden role="status">
+            <div id="vStageList"></div>
+            <div class="dLive">
+              <canvas id="vLive" width="216" height="384" hidden></canvas>
+              <div id="vPlaceholder">
+                <i data-icon="spark"></i>
+                <small>1080 × 1920</small>
+              </div>
+              <div>
+                <p class="dEyebrow">CODEX　/　自主导演</p>
+                <h3 id="vPhase"></h3>
+                <p id="vExtra"></p>
+                <div id="vCompleted"></div>
+              </div>
+            </div>
+            <p class="quiet">停止后原工程不变。已完成的版本留在本页，可先保存。</p>
+          </div>
+          <div id="vPlanView" hidden>
+            <div id="vRenders" hidden></div>
+            <div class="vListHead">
+              <h3 id="vCutTitle">入选片段</h3>
+              <button id="vRevise" class="line">同素材换个剪法</button>
+            </div>
+            <div id="vCuts"></div>
+            <details id="vAll">
+              <summary>所有素材的识别结果</summary>
+              <div id="vObservations"></div>
+            </details>
+          </div>
+        </div>
+        <aside id="vRail">
+          <div id="vSettings">
+            <label class="dMode">
+              <input type="checkbox" id="vDirector" />
+              <span>
+                <b>自主导演</b>
+                <small>选镜与设计 → 导出 → 审片返工 → 复核</small>
+              </span>
+            </label>
+            <label id="vFullRow" class="dMode" hidden>
+              <input type="checkbox" id="vFull" />
+              <span>
+                <b>全片视听</b>
+                <small id="vFullHelp">逐帧缩图和全段声音 · 关闭则只送样帧</small>
+              </span>
+            </label>
+            <div id="vCheckpoint" hidden>
+              <p id="checkpointNote"></p>
+              <button class="line" id="vRescue">保存上次成片</button>
+              <button class="line" id="vDismissRun">放弃断点</button>
+            </div>
+            <div class="vRow">
+              <label class="control">
+                署名
+                <input maxlength="24" id="vCredit" placeholder="留空可不加落款" />
+              </label>
+              <label class="control">
+                目标秒数
+                <input type="number" value="15" min="4" max="30" step="1" id="vSeconds" />
+              </label>
+            </div>
+            <label class="control" for="vBrief">想让观众看完做什么？</label>
+            <textarea
+              id="vBrief"
+              maxlength="600"
+              rows="4"
+              placeholder="例　让人看到最后才发现，第一束光来自一艘飞船。"
+            ></textarea>
+            <div class="vTools" id="vPresets">
+              <button id="vStory">叙事预告 · 15 秒</button>
+              <button id="vMood">氛围短片 · 8 秒</button>
+            </div>
+            <label id="vMusicOpt">
+              <input id="vMusic" type="checkbox" checked />
+              配乐与氛围声
+            </label>
+            <select id="vSound" aria-label="选用音轨"></select>
+            <p class="quiet soundHint">仅使用所选音轨，关闭后成片静音。原片的现场声仅参与全片视听。</p>
+            <div class="v3setting">
+              <label>
+                <input type="checkbox" id="vPlain" />
+                从头原速截取 · 20 秒内
+              </label>
+              <label>
+                <input type="checkbox" id="vDeep" />
+                深入选镜 · 高思考
+              </label>
+              <label>
+                <input type="checkbox" id="vIndex" />
+                存入本机素材索引，分析原声与节拍
+              </label>
+              <label id="vHintsRow" hidden>
+                <input type="checkbox" id="vHints" />
+                发送所选素材的转写与分析摘要
+              </label>
+              <small id="vIndexStatus"></small>
+            </div>
+            <div class="vHelp" id="vPrivacy"></div>
+            <details id="vDetails" hidden>
+              <summary>预览将发出的文字</summary>
+              <pre id="vData"></pre>
+            </details>
+          </div>
+          <div id="vResult" hidden></div>
+        </aside>
+      </section>
+      <footer class="vfoot">
+        <div id="vStatus" role="status"></div>
+        <progress id="vPercent" value="0" max="1" hidden></progress>
+        <button class="line" id="vCancel" hidden>停止</button>
+        <button class="line" id="vBack" hidden>返回</button>
+        <button class="solid" id="vAction">在本机抽帧</button>
+      </footer>
+    </dialog>
+    <dialog id="wListen">
+      <div class="vListHead">
+        <h3 id="wOriginalTitle">回听原片</h3>
+        <button id="wDone" class="line">关闭</button>
+      </div>
+      <video id="wOriginal" controls playsinline></video>
+      <p id="wStatement"></p>
+    </dialog>
+    <dialog id="sheetZoom">
+      <button id="vZoomClose" title="收起大图" aria-label="收起"><i data-icon="close"></i></button>
+      <img id="vBig" alt="本次看样图大图" />
+    </dialog>
+    <dialog id="paletteBox" aria-label="查找操作与片段">
+      <div class="cmdHead">
+        <i data-icon="search"></i>
+        <input
+          type="search"
+          id="cmdQuery"
+          aria-label="操作或片段"
+          placeholder="输入操作名称、素材或字幕…"
+          autocomplete="off"
+        />
+        <button id="cmdClose" aria-label="关闭"><i data-icon="close"></i></button>
+      </div>
+      <div id="matches"></div>
+      <div class="cmdFoot">↑ ↓ 选择　↵ 执行　Esc 取消</div>
+    </dialog>
+    <div id="dropPanel" hidden>
+      <i data-icon="plus"></i>
+      松开以导入素材
+    </div>
+    <!--PLUS-->
+    <!--CODE-->
+  </body>
+</html>

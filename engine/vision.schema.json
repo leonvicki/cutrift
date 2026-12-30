@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "seen": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "seen"],
+        "additionalProperties": false
+      }
+    },
+    "cuts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "startMs": {
+            "type": "integer"
+          },
+          "lengthMs": {
+            "type": "integer"
+          },
+          "anchorMs": {
+            "type": "integer"
+          },
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          },
+          "layout": {
+            "type": "string",
+            "enum": ["full", "frame"]
+          },
+          "motion": {
+            "type": "string",
+            "enum": ["hold", "push", "pull"]
+          },
+          "line": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "startMs", "lengthMs", "anchorMs", "x", "y", "layout", "motion", "line", "why"],
+        "additionalProperties": false
+      }
+    },
+    "omitted": {
+      "type": "string"
+    }
+  },
+  "required": ["title", "summary", "notes", "cuts", "omitted"],
+  "additionalProperties": false
+}

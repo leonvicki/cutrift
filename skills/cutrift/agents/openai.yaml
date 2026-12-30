@@ -1,0 +1,4 @@
+interface:
+  display_name: "CUTRIFT · 裂帧"
+  short_description: "在本机编排多轨竖屏短片并输出 MP4、可编辑工程和 SRT 字幕"
+  default_prompt: "用 $cutrift 把所选素材剪成 15 秒竖屏预告，保留一份可编辑工程并导出独立字幕。"

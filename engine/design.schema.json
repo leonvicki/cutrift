@@ -1,0 +1,64 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["answer", "calls"],
+  "properties": {
+    "answer": {
+      "type": "string"
+    },
+    "calls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "name", "target", "label", "color", "accent", "knobs", "code"],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["canvas", "blender", "copy"]
+          },
+          "name": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "accent": {
+            "type": "string"
+          },
+          "knobs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "min", "max", "value"],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "code": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

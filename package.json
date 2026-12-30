@@ -1,0 +1,80 @@
+{
+  "name": "cutrift",
+  "version": "5.0.0",
+  "description": "Local-first multi-track video editor with optional Codex direction, full-sequence review and an MP4 rendering SDK",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leonvicki/cutrift.git"
+  },
+  "keywords": [
+    "video-editing",
+    "webcodecs",
+    "timeline",
+    "codex",
+    "offline",
+    "mp4"
+  ],
+  "type": "commonjs",
+  "main": "lib/index.cjs",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.cjs"
+    },
+    "./timeline": "./web/timeline.js"
+  },
+  "bin": {
+    "cutrift": "bin/cutrift.cjs"
+  },
+  "files": [
+    "bin/*.cjs",
+    "lib/*.cjs",
+    "web/*.{css,html,js,svg}",
+    "engine/*.{json,js,cjs,py}",
+    "media/air.wav",
+    "media/home.jpg",
+    "media/rose.jpg",
+    "media/eclipse.jpg",
+    "media/tide.mp4",
+    "media/relay.mp4",
+    "media/ice.mp4",
+    "examples/dayline.json",
+    "scripts/*.cjs",
+    "scripts/orbit.cpp",
+    "test/*.cjs",
+    "LICENSE",
+    "THIRD_PARTY.md",
+    "README.md",
+    "requirements.txt",
+    "docs/*.md",
+    "skills/cutrift/SKILL.md",
+    "skills/cutrift/agents/openai.yaml",
+    "lib/index.d.ts",
+    "docs/images/cutrift.png"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node bin/cutrift.cjs",
+    "build": "node scripts/build.cjs",
+    "test": "node --test test/*.test.cjs",
+    "test:browser": "node test/browser.cjs",
+    "test:media": "node test/media.cjs",
+    "doctor": "node bin/cutrift.cjs doctor",
+    "test:director": "node test/director.cjs",
+    "test:local": "node test/local.cjs",
+    "media": "node scripts/media.cjs"
+  },
+  "dependencies": {
+    "acorn": "8.15.0",
+    "playwright-core": "1.58.2"
+  },
+  "bugs": {
+    "url": "https://github.com/leonvicki/cutrift/issues"
+  },
+  "homepage": "https://github.com/leonvicki/cutrift#readme",
+  "types": "./lib/index.d.ts"
+}

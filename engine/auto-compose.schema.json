@@ -1,0 +1,282 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "omitted": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "seen": {
+            "type": "string"
+          }
+        },
+        "required": ["id", "seen"],
+        "additionalProperties": false
+      }
+    },
+    "cuts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "startMs": {
+            "type": "integer"
+          },
+          "lengthMs": {
+            "type": "integer"
+          },
+          "anchorMs": {
+            "type": "integer"
+          },
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          },
+          "layout": {
+            "type": "string",
+            "enum": ["full", "frame"]
+          },
+          "motion": {
+            "type": "string",
+            "enum": ["hold", "push", "pull"]
+          },
+          "why": {
+            "type": "string"
+          },
+          "zoom": {
+            "type": "integer"
+          },
+          "join": {
+            "type": "string",
+            "enum": ["cut", "dissolve", "slide", "iris", "diagonal", "lift", "shutters", "flare"]
+          },
+          "joinFrames": {
+            "type": "integer"
+          },
+          "look": {
+            "type": "string",
+            "enum": ["natural", "warmth", "dusk", "cool", "print"]
+          },
+          "strength": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "startMs",
+          "lengthMs",
+          "anchorMs",
+          "x",
+          "y",
+          "layout",
+          "motion",
+          "why",
+          "zoom",
+          "join",
+          "joinFrames",
+          "look",
+          "strength"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "intent": {
+      "type": "string"
+    },
+    "accent": {
+      "type": "string"
+    },
+    "paper": {
+      "type": "string"
+    },
+    "ink": {
+      "type": "string"
+    },
+    "captions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "at": {
+            "type": "integer"
+          },
+          "end": {
+            "type": "integer"
+          },
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "color": {
+            "type": "string"
+          },
+          "style": {
+            "type": "string",
+            "enum": ["plain", "film", "studio", "tag", "plate", "ticket", "serif", "bubble", "reply", "big"]
+          },
+          "entry": {
+            "type": "string",
+            "enum": ["none", "pop", "rise", "track", "ink"]
+          }
+        },
+        "required": ["text", "at", "end", "x", "y", "size", "color", "style", "entry"],
+        "additionalProperties": false
+      }
+    },
+    "insets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "startMs": {
+            "type": "integer"
+          },
+          "at": {
+            "type": "integer"
+          },
+          "end": {
+            "type": "integer"
+          },
+          "x": {
+            "type": "integer"
+          },
+          "y": {
+            "type": "integer"
+          },
+          "w": {
+            "type": "integer"
+          },
+          "h": {
+            "type": "integer"
+          },
+          "focusX": {
+            "type": "integer"
+          },
+          "focusY": {
+            "type": "integer"
+          },
+          "outline": {
+            "type": "integer"
+          },
+          "mask": {
+            "type": "string",
+            "enum": ["rect", "round", "circle"]
+          },
+          "motion": {
+            "type": "string",
+            "enum": ["hold", "push", "pull"]
+          }
+        },
+        "required": [
+          "id",
+          "startMs",
+          "at",
+          "end",
+          "x",
+          "y",
+          "w",
+          "h",
+          "focusX",
+          "focusY",
+          "outline",
+          "mask",
+          "motion"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "at": {
+            "type": "integer"
+          },
+          "end": {
+            "type": "integer"
+          },
+          "color": {
+            "type": "string"
+          },
+          "accent": {
+            "type": "string"
+          },
+          "knobs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "min", "max", "value"],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "min": {
+                  "type": "number"
+                },
+                "max": {
+                  "type": "number"
+                },
+                "value": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "required": ["name", "at", "end", "color", "accent", "knobs", "code"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "title",
+    "summary",
+    "omitted",
+    "notes",
+    "cuts",
+    "intent",
+    "accent",
+    "paper",
+    "ink",
+    "captions",
+    "insets",
+    "effects"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["approve", "hold"]
+    },
+    "finding": {
+      "type": "string"
+    },
+    "keep": {
+      "type": "string"
+    },
+    "changes": {
+      "type": "string"
+    },
+    "watch": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    }
+  },
+  "required": ["verdict", "finding", "keep", "changes", "watch"],
+  "additionalProperties": false
+}

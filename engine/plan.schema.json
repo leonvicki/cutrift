@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["answer", "edits"],
+  "properties": {
+    "answer": { "type": "string" },
+    "edits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["op", "target", "key", "value"],
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "duration",
+              "move",
+              "before",
+              "split",
+              "remove",
+              "copy",
+              "unlink",
+              "set",
+              "field",
+              "new_track",
+              "add_text",
+              "add_media",
+              "add_audio",
+              "mute",
+              "lock",
+              "replace",
+              "fit_music"
+            ]
+          },
+          "target": { "type": "string" },
+          "key": { "type": "string" },
+          "value": { "type": "string" }
+        }
+      }
+    }
+  }
+}

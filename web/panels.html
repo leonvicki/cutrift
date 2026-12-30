@@ -1,0 +1,170 @@
+<dialog id="shelf" class="workDlg" aria-labelledby="shelfTitle">
+  <header class="workTop">
+    <div class="wbrand"><i data-icon="folder"></i></div>
+    <div>
+      <h2 id="shelfTitle">素材索引</h2>
+      <p id="shelfCounts">在本机保存副本，跨工程找回素材</p>
+    </div>
+    <div class="flexsp"></div>
+    <button id="shelfClose" aria-label="关闭素材索引"><i data-icon="close"></i></button>
+  </header>
+  <div class="sbody">
+    <section class="slist">
+      <div class="sfilters">
+        <input type="search" id="sQuery" placeholder="搜画面、对白、项目、文件名" aria-label="检索素材" />
+        <select id="sFilter" aria-label="筛选类型">
+          <option value="">全部类型</option>
+          <option value="unused">未用画面</option>
+          <option value="video">视频</option>
+          <option value="image">照片</option>
+          <option value="audio">声音</option>
+          <option value="speech">有对白</option>
+          <option value="used">曾用画面</option>
+        </select>
+      </div>
+      <div class="sbar">
+        <label>
+          <input type="checkbox" id="sAll" />
+          本页
+        </label>
+        <span id="sTotal"></span>
+        <button id="sPrev" aria-label="上一页">‹</button>
+        <button id="sNext" aria-label="下一页">›</button>
+        <div class="flexsp"></div>
+        <button id="sClear">清空勾选</button>
+      </div>
+      <div id="sCards"></div>
+      <div class="sbar bottom">
+        <button id="sDescribe" class="line">看图建索引</button>
+        <button id="sSend" class="solid">选中送去剪辑</button>
+      </div>
+    </section>
+    <section class="sdetail">
+      <div class="sbar">
+        <input id="sCredit" maxlength="40" placeholder="所属项目 · 可选" aria-label="所属项目" />
+        <button id="sThis" class="line">收录本工程</button>
+        <button id="sImport" class="solid">导入原件</button>
+        <input
+          type="file"
+          id="sFiles"
+          hidden
+          multiple
+          accept="video/mp4,video/quicktime,video/webm,audio/*,image/jpeg,image/png,image/webp,image/avif"
+        />
+      </div>
+      <p class="sNote">
+        本机留副本并分析声音。视频自动听写，音频可单独听写。点「看图建索引」并确认后，才会给 Codex
+        发缩略图。
+      </p>
+      <section id="sDetail"></section>
+    </section>
+  </div>
+  <footer class="wfoot">
+    <span id="sStatus" role="status">加载本机资料…</span>
+    <button id="sStop" class="line" hidden>停止</button>
+  </footer>
+</dialog>
+<dialog id="fx" class="workDlg" aria-labelledby="fxTitle">
+  <header class="workTop">
+    <div class="wbrand"><i data-icon="spark"></i></div>
+    <div>
+      <h2 id="fxTitle">圈选精修</h2>
+      <p id="fxLead">在画面拖出范围，局部修改前先看效果</p>
+    </div>
+    <div class="flexsp"></div>
+    <button id="fxClose" aria-label="退出创作"><i data-icon="close"></i></button>
+  </header>
+  <div class="fbody">
+    <section class="fxViewer">
+      <div class="rectStage" id="rectStage">
+        <canvas width="540" height="960" id="fxPicture" aria-label="在当前帧框选区域"></canvas>
+        <div id="rectBox" aria-hidden="true"></div>
+      </div>
+      <div class="fplay">
+        <button id="fxPlay" aria-label="播放或暂停动效">播放</button>
+        <input type="range" min="0" max="1000" value="400" id="fxTime" aria-label="动效预览位置" />
+        <button id="fxOriginal">看原画</button>
+      </div>
+      <div id="markInfo"></div>
+    </section>
+    <section class="fxPanel">
+      <div class="fxNav">
+        <button id="fxTab">创作与精修</button>
+        <button id="kitTab">我的组件</button>
+      </div>
+      <div class="fxScroll" id="fFields">
+        <div id="createTab">
+          <div class="sbar" id="fTools">
+            <select aria-label="工具" id="fxTool">
+              <option value="auto">Codex 选择工具</option>
+              <option value="canvas">绘图程序</option>
+              <option value="blender">本机 Blender</option>
+              <option value="copy">现有文字</option>
+            </select>
+            <button class="line" id="rectReset">整幅</button>
+            <button class="line" id="rectShot">本镜</button>
+          </div>
+          <div class="timeRanges">
+            <label>
+              开始 · 秒
+              <input type="number" step=".01" min="0" max="180" id="fxAt" />
+            </label>
+            <label>
+              持续 · 秒
+              <input type="number" step=".01" min=".03" max="180" id="fxLen" />
+            </label>
+          </div>
+          <textarea
+            id="fxAsk"
+            maxlength="680"
+            placeholder="例如，围着这颗行星手绘一圈金色弧线，末尾闪两颗小星。"
+          ></textarea>
+          <div class="fxChips">
+            <button id="quickLight">突出选区</button>
+            <button id="quickMask">局部打码</button>
+            <button id="quickLine">描边点亮</button>
+          </div>
+          <p class="sNote" id="fxPrivacy">
+            将本帧缩略图、选区、可改文字、已有组件参数与要求发送给 Codex。选用三维会调用本机
+            Blender。原画保持不变，选区固定在画布上。
+          </p>
+          <button class="solid block" id="fxDesign">让 Codex 创作</button>
+          <div id="fxResult"></div>
+        </div>
+        <div id="kitPanel" hidden>
+          <p class="sNote">从组件库加入当前工程。组件参数和程序可再修改，修改副本不影响其他工程。</p>
+          <div id="kits"></div>
+          <button class="line" id="fxLoad">导入组件文件</button>
+          <input type="file" id="fxFile" hidden accept=".json" />
+        </div>
+        <details id="coordBox">
+          <summary>精确选区 · 画布百分比</summary>
+          <div class="timeRanges">
+            <label>
+              左
+              <input data-r="x" type="number" step=".1" min="0" max="99" />
+            </label>
+            <label>
+              上
+              <input data-r="y" type="number" step=".1" min="0" max="99" />
+            </label>
+            <label>
+              宽
+              <input data-r="w" type="number" step=".1" min="1" max="100" />
+            </label>
+            <label>
+              高
+              <input data-r="h" type="number" step=".1" min="1" max="100" />
+            </label>
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+  <footer class="wfoot">
+    <span id="fxStatus" role="status">拖出矩形选区</span>
+    <button class="line" id="fxStop" hidden>停止</button>
+    <button class="line" id="fxStore" disabled>存为组件</button>
+    <button class="mainbtn" id="fxApply" disabled>采用到时间线</button>
+  </footer>
+</dialog>

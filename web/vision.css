@@ -1,0 +1,748 @@
+#head #visionOpen {
+  background: var(--raised);
+  color: #f6f6f8;
+  margin-left: 7px;
+  border-radius: 7px;
+  padding: 8px 13px;
+  font-size: 12.5px;
+}
+#head #visionOpen:hover {
+  background: #3b3640;
+}
+#head #cases {
+  margin-left: 1px;
+}
+#visualPort {
+  display: flex;
+  padding: 0 14px 9px;
+  gap: 6px;
+  align-items: center;
+  flex: none;
+}
+#visualPort button {
+  color: var(--warm);
+  font-size: 12px;
+  min-height: 33px;
+  border: 1px solid var(--line);
+}
+#visualPort #visionChat {
+  background: var(--inset);
+  flex: 1;
+  justify-content: flex-start;
+}
+#visionChat svg:last-of-type {
+  margin-left: auto;
+}
+#visionLog {
+  background: var(--panel);
+}
+#visualPort button:hover:not(:disabled) {
+  border-color: var(--stroke);
+}
+#vision,
+#sheetZoom {
+  width: min(1050px, 95vw);
+  max-width: 95vw;
+  max-height: 95dvh;
+  padding: 0;
+  overflow: hidden;
+  background: var(--panel);
+  color: var(--fg);
+  box-shadow: 0 20px 80px #081b1945;
+}
+#vision[open] {
+  display: flex;
+  flex-direction: column;
+}
+#vision {
+  height: min(796px, 93dvh);
+}
+#vision .vhead,
+#vision .vfoot,
+.vTools,
+.vListHead,
+.vItem,
+.vReplayItem,
+.vCut,
+#vSteps {
+  display: flex;
+  align-items: center;
+}
+.vhead,
+.vfoot {
+  flex: none;
+  padding: 16px 22px;
+  gap: 12px;
+}
+.vhead {
+  border-bottom: 1px solid var(--line);
+}
+.vhead h2 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.vhead small {
+  display: block;
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 3px;
+}
+.vmark {
+  display: grid;
+  place-items: center;
+  color: #f6f6f8;
+  width: 39px;
+  height: 39px;
+  background: #3b3640;
+  border-radius: 11px;
+}
+.vmark .ico {
+  width: 23px;
+  height: 23px;
+}
+#vSteps {
+  margin-left: auto;
+  gap: 3px;
+}
+#vSteps span {
+  color: var(--sub);
+  padding: 6px 11px;
+  font-size: 12px;
+  font-weight: 550;
+  border-radius: 6px;
+}
+#vSteps .on {
+  background: var(--inset);
+  color: var(--soft);
+  font-weight: 700;
+}
+#vMain {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 346px;
+  min-height: 0;
+}
+#vLeft,
+#vRail {
+  min-width: 0;
+  padding: 18px 22px;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+#vRail {
+  border-left: 1px solid var(--line);
+  background: var(--inset);
+  padding: 20px 22px;
+}
+#vRail h3 {
+  margin: 16px 0 9px;
+  font-weight: 700;
+}
+.vTools {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.vListHead {
+  margin: 13px 0 10px;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 30px;
+}
+#vBoardView > .vListHead,
+#vPlanView > .vListHead {
+  margin-top: 0;
+}
+.vListHead h3 {
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.4;
+}
+#vSelect {
+  color: var(--warm);
+  font-size: 12px;
+}
+#vGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.vItem {
+  position: relative;
+  isolation: isolate;
+  text-align: left;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-direction: column;
+  background: var(--inset);
+  padding: 0;
+  gap: 0;
+  white-space: normal;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.vItem img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  aspect-ratio: 1.82;
+}
+.vItem span {
+  width: 100%;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 7px 44px 7px 7px;
+}
+.vItem em {
+  bottom: 8px;
+  right: 6px;
+  position: absolute;
+  font: 10px var(--mono);
+  color: var(--sub);
+}
+.vItem b,
+.vItem i,
+.vCutPic em {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  font: 600 10px var(--mono);
+  border-radius: 4px;
+  color: #f6f6f8;
+  background: #0a2018ad;
+  padding: 3px 4px;
+  letter-spacing: 0.025em;
+}
+.vItem i {
+  right: 5px;
+  left: auto;
+  height: 18px;
+  width: 18px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font: 700 12px system-ui;
+  color: transparent;
+  border: 1px solid var(--line);
+  background: #0002;
+}
+.vItem[aria-pressed='true'] {
+  background: var(--inset);
+  border-color: var(--stroke);
+}
+.vItem[aria-pressed='false'] img {
+  opacity: 0.51;
+}
+.vItem[aria-pressed='true'] i {
+  background: #3b3640;
+  color: #f6f6f8;
+}
+button.vItem:hover {
+  border-color: var(--warm);
+}
+.vRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px;
+  gap: 9px;
+  margin-bottom: 15px;
+}
+#vision .control {
+  font-size: 12.5px;
+  color: var(--soft);
+  font-weight: 610;
+}
+#vision input:not([type='checkbox']),
+#vBrief {
+  font-size: 13px;
+  width: 100%;
+  min-width: 0;
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 9px 11px;
+  line-height: 1.6;
+  font-weight: 450;
+}
+#vBrief {
+  resize: vertical;
+  min-height: 100px;
+  margin: 6px 0;
+  display: block;
+}
+#vPresets,
+#vTabs {
+  gap: 7px;
+}
+#vPresets button,
+#vTabs button {
+  font-size: 11.5px;
+  color: var(--warm);
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 5px 10px;
+  min-height: 27px;
+}
+#vPresets button:hover,
+#vTabs button[aria-pressed='true'] {
+  background: #3b3640;
+  color: #f6f6f8;
+}
+#vMusicOpt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  margin: 16px 0 0;
+}
+#vMusicOpt input {
+  accent-color: var(--warm);
+  margin: 0;
+  width: 15px;
+  height: 15px;
+}
+.vHelp {
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.7;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  margin: 16px 0 10px;
+}
+.vHelp b {
+  font-size: 12.5px;
+  color: var(--fg);
+}
+.vReplayItem {
+  width: 100%;
+  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  justify-content: flex-start;
+  text-align: left;
+  gap: 8px;
+  margin: 6px 0;
+  padding: 11px 10px;
+  font-weight: 620;
+}
+.vReplayItem em {
+  font: 11px var(--mono);
+  margin-left: auto;
+  color: var(--sub);
+}
+.vReplayItem svg {
+  color: var(--warm);
+}
+#vZoom {
+  display: block;
+  margin: 11px auto 0;
+  border-radius: 8px;
+  overflow: hidden;
+  padding: 0;
+  line-height: 0;
+  cursor: zoom-in;
+  background: var(--base);
+  width: 100%;
+}
+#vZoom img {
+  display: block;
+  max-height: min(47dvh, 435px);
+  width: 100%;
+  object-fit: contain;
+}
+#sheetZoom {
+  overflow: auto;
+  width: min(1460px, 96vw);
+  max-height: 96dvh;
+}
+#sheetZoom img {
+  display: block;
+  cursor: zoom-out;
+  width: 100%;
+  min-width: 850px;
+}
+#vZoomClose {
+  position: fixed;
+  z-index: 3;
+  right: 4vw;
+  top: 4vh;
+  background: var(--panel);
+  color: var(--warm);
+  height: 38px;
+  width: 38px;
+  box-shadow: 0 4px 22px #0003;
+  border-radius: 50%;
+}
+#vision details {
+  margin: 14px 0 0;
+  font-size: 12px;
+}
+#vision summary {
+  cursor: pointer;
+  color: var(--warm);
+  font-weight: 620;
+  padding: 6px 0;
+}
+#vData {
+  font: 11px/1.65 var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 10px;
+  background: var(--panel);
+}
+.vCut {
+  width: 100%;
+  padding: 10px 0 12px;
+  gap: 13px;
+  text-align: left;
+  align-items: center;
+  border-radius: 0;
+  justify-content: start;
+  border-bottom: 1px solid var(--line);
+  white-space: normal;
+}
+.vCut[aria-disabled='true'] {
+  cursor: default;
+}
+.vCut[aria-disabled='true']:hover {
+  background: transparent;
+}
+.vCutPic {
+  min-width: 107px;
+  position: relative;
+  overflow: hidden;
+  background: var(--base);
+  color: #f6f6f8;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  width: 107px;
+  height: 78px;
+}
+.vCutPic img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.vCutText {
+  flex: 1;
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.vCutText b {
+  font-size: 13px;
+  line-height: 1.45;
+}
+.vCutText small {
+  font: 11px var(--mono);
+  color: var(--sub);
+  white-space: nowrap;
+}
+.vCutText span,
+#vObservations p {
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--sub);
+  line-height: 1.6;
+}
+.vCutText q {
+  color: var(--warm);
+  font-size: 12px;
+}
+.vCutTime {
+  font: 12px var(--mono);
+  color: var(--warm);
+  flex: none;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+#vObservations p {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+#vResult h2 {
+  font-size: 24px;
+  margin: 7px 0 14px;
+  letter-spacing: 0.02em;
+}
+.vKicker {
+  font-size: 11px;
+  font-weight: 580;
+  color: var(--sub);
+}
+#vResult p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--soft);
+  overflow-wrap: anywhere;
+}
+.vDetails {
+  margin-top: 18px;
+  background: var(--raised);
+  padding: 14px;
+  border-radius: 9px;
+}
+#vResult .vDetails h3 {
+  margin-top: 0;
+  font-size: 12px;
+  color: var(--warm);
+}
+#vResult .vDetails strong {
+  display: block;
+  font: 600 21px var(--mono);
+  margin: 9px 0 5px;
+}
+#vResult .vDetails p {
+  font-size: 12px;
+}
+#vision .vfoot {
+  border-top: 1px solid var(--line);
+  min-height: 67px;
+  margin: 0;
+  background: var(--panel);
+}
+#vStatus {
+  color: var(--sub);
+  margin-right: auto;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+#vStatus.warning {
+  color: var(--warm);
+}
+#vAction {
+  min-height: 37px;
+  padding: 8px 18px;
+  font-size: 13px;
+}
+#vPercent {
+  width: min(25vw, 200px);
+  accent-color: var(--warm);
+}
+.reason {
+  padding: 8px 10px;
+  background: var(--inset);
+  font-size: 12px;
+  line-height: 1.55;
+  margin: 4px 0 11px;
+  border-radius: 6px;
+}
+.reason b {
+  color: var(--warm);
+}
+@media (max-width: 1150px) {
+  #saved {
+    display: none;
+  }
+  #head #visionOpen {
+    margin-left: 1px;
+  }
+  #head #cases {
+    margin: 0;
+  }
+  #head #project {
+    max-width: 22vw;
+  }
+}
+@media (max-width: 952px) {
+  #head #cases {
+    display: none;
+  }
+  #vMain {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+  #vGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #vSteps {
+    display: none;
+  }
+  #vClose {
+    margin-left: auto;
+  }
+  #vRail,
+  #vLeft {
+    padding: 16px;
+  }
+  .vCut {
+    gap: 8px;
+  }
+  .vCutPic {
+    min-width: 82px;
+    width: 82px;
+    height: 68px;
+  }
+  .vCutTime {
+    flex-direction: column;
+  }
+}
+@media (max-width: 815px) {
+  #head #visionOpen {
+    display: none;
+  }
+  #head #project {
+    max-width: 31vw;
+  }
+  .vCutPic {
+    min-width: 73px;
+    width: 73px;
+    height: 60px;
+  }
+  #vGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 700px) {
+  #vision {
+    height: 94dvh;
+  }
+  #vMain {
+    display: block;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  #vLeft,
+  #vRail {
+    overflow: visible;
+    border: 0;
+    padding: 13px;
+  }
+  #vRail {
+    border-top: 1px solid var(--line);
+  }
+  .vhead,
+  .vfoot {
+    padding: 11px 12px;
+    gap: 6px;
+  }
+  .vhead h2 {
+    font-size: 16px;
+  }
+  .vhead small {
+    font-size: 11px;
+  }
+  .vmark {
+    display: none;
+  }
+  #vStatus {
+    font-size: 11px;
+  }
+  .vTools button {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  #vAction {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  #vGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-height: 258px;
+    overflow: auto;
+  }
+  .vItem span {
+    font-size: 10px;
+    padding: 5px;
+  }
+  .vItem em {
+    display: none;
+  }
+  .vCut .vCutTime {
+    font-size: 10px;
+  }
+  .vCutText b {
+    font-size: 12px;
+  }
+  .vListHead h3 {
+    font-size: 13px;
+  }
+  #vSettings {
+    max-width: 490px;
+    margin: auto;
+  }
+  .vCutText span {
+    font-size: 11.5px;
+  }
+  #vLeft details {
+    margin-top: 8px;
+  }
+  #vLeft #vLim {
+    font-size: 11px;
+  }
+  #vZoom img {
+    max-height: 40dvh;
+  }
+  #vBig {
+    min-width: 880px;
+  }
+}
+@media (max-width: 410px) {
+  .vTools {
+    gap: 4px;
+  }
+  #vGrid {
+    gap: 6px;
+  }
+  .vCutPic {
+    min-width: 64px;
+    width: 64px;
+    height: 56px;
+  }
+  #vPresets button {
+    padding: 5px 7px;
+  }
+  #vision .vfoot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  #vStatus {
+    width: 100%;
+  }
+  #vPercent {
+    flex: 1;
+  }
+  .vListHead h3 {
+    font-size: 12px;
+  }
+  #head #project {
+    max-width: 39vw;
+  }
+}
+@media (max-height: 835px), (max-width: 815px) {
+  #visualPort,
+  #tryCuts {
+    padding: 0 11px 6px;
+  }
+  #visualPort button,
+  #tryCuts button {
+    min-height: 29px;
+    padding: 4px 7px;
+  }
+}
+#studio[data-reel='yes'] #libHead {
+  border: 0;
+  margin: 0 0 10px;
+  padding: 0;
+}
+.libraryItem[data-used='yes'] {
+  border-color: var(--stroke);
+  background: var(--inset);
+}
+#studio[data-reel='yes'] #library .libraryItem > .sym {
+  width: 44px;
+  height: 38px;
+}

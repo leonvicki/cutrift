@@ -1,0 +1,182 @@
+{
+  "version": 1,
+  "title": "越过昼线",
+  "media": {
+    "relay": "cutrift:relay.mp4",
+    "ice": "cutrift:ice.mp4",
+    "eclipse": "cutrift:eclipse.jpg",
+    "rose": "cutrift:rose.jpg",
+    "tide": "cutrift:tide.mp4",
+    "home": "cutrift:home.jpg",
+    "wind": "cutrift:air.wav"
+  },
+  "tracks": [
+    {
+      "id": "T2",
+      "name": "片名",
+      "type": "text",
+      "clips": [
+        {
+          "id": "headline",
+          "at": 0,
+          "len": 90,
+          "text": "越过昼线",
+          "size": 146,
+          "style": "serif",
+          "color": "#FFF1DA",
+          "y": 74.6,
+          "animation": "track",
+          "fadeOut": 11
+        },
+        {
+          "at": 367,
+          "len": 83,
+          "text": "我们追上了黎明",
+          "size": 86,
+          "style": "serif",
+          "color": "#FFF4DE",
+          "y": 76,
+          "animation": "track",
+          "fadeIn": 11,
+          "fadeOut": 7
+        }
+      ]
+    },
+    {
+      "id": "T1",
+      "name": "字幕",
+      "type": "text",
+      "clips": [
+        {
+          "at": 6,
+          "len": 84,
+          "text": "B E Y O N D    D A Y L I N E",
+          "size": 36,
+          "style": "plain",
+          "y": 81.3,
+          "animation": "track",
+          "color": "#FFC697",
+          "fadeOut": 12
+        },
+        {
+          "at": 104,
+          "len": 55,
+          "text": "出发时，还是长夜。",
+          "size": 66,
+          "style": "serif",
+          "y": 78,
+          "animation": "rise",
+          "fadeOut": 10
+        },
+        {
+          "at": 185,
+          "len": 83,
+          "text": "三艘船，一条航线。",
+          "size": 65,
+          "style": "serif",
+          "y": 79,
+          "animation": "track",
+          "fadeOut": 12
+        },
+        {
+          "at": 288,
+          "len": 59,
+          "text": "海面，先亮了。",
+          "size": 65,
+          "y": 76,
+          "style": "serif",
+          "animation": "rise",
+          "fadeOut": 12
+        },
+        {
+          "at": 382,
+          "len": 68,
+          "text": "D A Y    0 0 1",
+          "size": 37,
+          "y": 82,
+          "color": "#FFC697",
+          "style": "plain",
+          "animation": "track",
+          "fadeOut": 6
+        }
+      ]
+    },
+    {
+      "id": "V1",
+      "name": "主画面",
+      "type": "video",
+      "clips": [
+        {
+          "at": 0,
+          "len": 90,
+          "id": "take01",
+          "src": "relay",
+          "offset": 0.1
+        },
+        {
+          "at": 90,
+          "len": 78,
+          "id": "take02",
+          "src": "ice",
+          "offset": 0.24,
+          "transition": "dissolve",
+          "joinFrames": 12
+        },
+        {
+          "at": 168,
+          "len": 56,
+          "id": "take03",
+          "src": "eclipse",
+          "motion": "push"
+        },
+        {
+          "at": 224,
+          "len": 56,
+          "id": "take04",
+          "src": "rose",
+          "motion": "pull",
+          "transition": "diagonal",
+          "joinFrames": 11
+        },
+        {
+          "at": 280,
+          "len": 80,
+          "id": "take05",
+          "src": "tide",
+          "offset": 0.34,
+          "transition": "dissolve",
+          "joinFrames": 9
+        },
+        {
+          "at": 360,
+          "len": 90,
+          "id": "take06",
+          "src": "home",
+          "motion": "pull",
+          "transition": "flare",
+          "joinFrames": 12,
+          "fadeOut": 10
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "name": "氛围声",
+      "type": "audio",
+      "clips": [
+        {
+          "at": 0,
+          "len": 450,
+          "id": "windbed",
+          "src": "wind",
+          "volume": 77,
+          "fadeIn": 13,
+          "fadeOut": 40,
+          "follow": true,
+          "loop": true,
+          "adapt": false
+        }
+      ]
+    }
+  ]
+}
